@@ -1,5 +1,10 @@
 # 🛡️ Security Playbook
 
+[![ci](https://github.com/silasmarques/security-playbook/actions/workflows/ci.yml/badge.svg)](https://github.com/silasmarques/security-playbook/actions/workflows/ci.yml)
+[![gitleaks](https://github.com/silasmarques/security-playbook/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/silasmarques/security-playbook/actions/workflows/gitleaks.yml)
+[![licença](https://img.shields.io/badge/norma-CC%20BY--ND%204.0-lightgrey)](LICENSE.md)
+[![código](https://img.shields.io/badge/código-MIT-blue)](LICENSE.md)
+
 **Um padrão de segurança para começar um projeto, para trazer um projeto existente ao padrão, e para procurar as falhas reais que ele tem — feito para ser usado por pessoas e por IAs de codificação (Claude Code, Cursor, Copilot e afins).**
 
 > **Princípio:** nada entra na norma sem um teste que falha quando o padrão está quebrado.
@@ -14,6 +19,8 @@ São três peças que se sustentam:
 | 🔎 **Explorador** | [explore/](explore/README.md) | Varredura que aponta falhas num projeto existente, com evidência — e roteiros de caça para o que só raciocínio encontra. |
 
 **Em números:** 17 regras inegociáveis · 12 módulos [core/](core/) · 5 de [stack/](stack/) · 35 blocos de código da norma copiados do kit por script · 202 testes · 43 controles quebrados de propósito a cada push, todos detectados · cobaia com 52 falhas plantadas.
+
+**Versão atual:** v2.0.0 — o que mudou e o que foi corrigido da v1 está no [CHANGELOG](CHANGELOG.md).
 
 **Neste README:** [Os três usos](#-os-três-usos) · [O que é universal](#-o-que-é-universal-e-o-que-depende-da-stack) · [O que é garantido](#-o-que-é-garantido--e-como) · [Limites](#-limites--o-que-isto-não-é) · [Estrutura](#-estrutura) · [Manutenção](#-manutenção) · [Licença](#-licença)
 
@@ -72,7 +79,7 @@ a consulta é integral: SECURITY.md + módulos relevantes + checklist aplicável
 deno task explore ../meu-projeto --md relatorio.md
 ```
 
-Em segundos: tabelas sem RLS, policies abertas, funções privilegiadas expostas, colunas de poder que o usuário consegue escrever, segredos no código, configuração frouxa — cada achado com onde, evidência, por que importa e como corrigir. O relatório começa dizendo **o que foi analisado e o que não foi**. Não altera o projeto, não lê `.env`, não envia nada para fora.
+Em segundos: tabelas sem RLS, policies abertas, funções privilegiadas expostas, colunas de poder que o usuário consegue escrever, segredos no código, configuração frouxa — cada achado com onde, evidência, por que importa e como corrigir. O relatório começa dizendo **o que foi analisado e o que não foi**. Não altera o projeto, não lê `.env`, não envia nada para fora. O relatório pode citar caminhos e achados reais do seu projeto: **não o commite em repositório público** (o `.gitignore` deste já ignora `relatorio*.md` e `achados*.json`).
 
 Para as falhas que nenhuma regra descreve (IDOR dentro de uma função, IA sem limite, corrida de créditos), o roteiro completo está em [checklists/audit.md](checklists/audit.md), com um prompt pronto. O resultado fica registrado no projeto, em `SECURITY-STATUS.md` ([modelo](templates/SECURITY-STATUS.md)).
 
@@ -177,6 +184,7 @@ deno task mutation   # os testes conseguem falhar?
 - **Regra nova no explorador?** Primeiro plante a falha na cobaia e registre no gabarito ([lab/README.md](lab/README.md)).
 - **Garantia nova?** Acrescente a mutação correspondente em [scripts/mutation-check.ts](scripts/mutation-check.ts).
 - **Cadência de revisão:** módulos de `stack/` a cada trimestre, `core/` ao menos uma vez por ano e a cada nova edição OWASP/CWE. Um workflow semanal falha quando um módulo passa do prazo.
+- **Atualizações automáticas:** o Dependabot abre PRs para manter fixadas por SHA as actions do CI. Cada um passa pelo CI e por revisão humana antes do merge — nunca merge cego ([dependencies-supply-chain](core/dependencies-supply-chain.md) R5).
 - **Afirmação sobre plataforma externa** (limites, nomes de chave, comportamento de API) cita a fonte e a data em que foi conferida — e envelhece. Reconfira antes de depender dela.
 - Histórico de versões: [CHANGELOG.md](CHANGELOG.md). Playbook companheiro, para estratégia de testes: [testing-playbook](https://github.com/silasmarques/testing-playbook).
 - Este é um playbook **opinativo e curado**: contribuições diretas não são aceitas. Encontrou um erro? Abra uma issue.
