@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## v2.0.1 — 2026-11-17 · guia de uso e agenda com restrição de exclusão
+
+- **README — guia passo a passo.** A seção "Os três usos" virou um roteiro de nove etapas pela vida de uma aplicação (instalar, projeto novo, explorar, analisar a feature, codar, provar, commitar, revisar, manter), com um exemplo único e a tabela "Estou usando 100%?". As saídas do instalador e da primeira varredura mostradas no guia foram obtidas executando os comandos.
+- **Explorador — `btree_gist` no Postgres de análise.** Migration com `EXCLUDE USING gist (coluna uuid WITH =, periodo WITH &&)` — o padrão anti-sobreposição de qualquer agenda — falhava, e tudo que dependia da tabela saía da análise. Agora aplica; há teste com controle positivo.
+- **README — arquivo de regras do Cursor.** Indicava `.cursorrules`; a documentação atual descreve `.cursor/rules/*.mdc` e `AGENTS.md` (conferida em 2026-11-17).
+- Contagem de testes anunciada: 203.
+
 ## v2.0.0 — 2026-11-10 · a norma provada
 
 A v1 dizia o que fazer. A v2 parte de um princípio novo — **nada entra na norma sem um teste que falha quando o padrão está quebrado** — e, ao aplicá-lo, encontrou e corrigiu erros da própria v1.
